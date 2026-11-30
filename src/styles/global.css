@@ -1387,5 +1387,5 @@ footer {
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition-duration: 0.01ms !important; }
   .reveal { opacity: 1 !important; transform: none !important; }
-  .hero-media, .hero h1 > span, .hero-meta, .hero-baseline { opacity: 1 !important; transform: none !important; }
+  .hero h1 > span, .hero-meta, .hero-baseline { opacity: 1 !important; transform: none !important; }
 }

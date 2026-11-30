@@ -33,32 +33,43 @@ header.scrolled { background: color-mix(in srgb, var(--bg) 92%, transparent); bo
   margin-inline: auto;
   justify-content: space-between;
 }
-.hero-media { background: linear-gradient(var(--bg), transparent), var(--campus-photo) center/cover; opacity: .06; animation: none; filter: grayscale(1); mask-image: linear-gradient(transparent, #000); }
-.hero-media::after { display: none; }
-[data-theme="light"] .hero-media { opacity: .08; }
-.hero .hero-liquid {
-  --photo-scrim: linear-gradient(90deg, color-mix(in srgb, var(--bg) 82%, transparent) 20%, color-mix(in srgb, var(--bg) 65%, transparent) 44%, transparent 76%);
+.hero::before {
+  content: '';
   position: absolute;
   inset: 0;
-  z-index: 2;
   pointer-events: none;
   background:
-    linear-gradient(180deg, var(--bg), transparent 28%),
-    linear-gradient(0deg, var(--bg), transparent 22%),
+    linear-gradient(0deg, var(--bg), transparent 25%),
+    repeating-linear-gradient(0deg, transparent 0 47px, var(--border) 47px 48px),
+    repeating-linear-gradient(90deg, transparent 0 47px, var(--border) 47px 48px);
+}
+@property --hero-reveal-size {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
+.hero .hero-media {
+  --photo-scrim: linear-gradient(90deg, color-mix(in srgb, var(--bg) 86%, transparent) 14%, color-mix(in srgb, var(--bg) 65%, transparent) 40%, transparent 72%);
+  z-index: 2;
+  background:
+    linear-gradient(180deg, var(--bg), transparent 29%),
+    linear-gradient(0deg, var(--bg), transparent 23%),
     var(--photo-scrim),
-    var(--campus-photo) center / cover no-repeat;
-  mask-image:
-    radial-gradient(ellipse 172px 137px at var(--lead-position, 50% 50%), #000 62%, transparent 100%),
-    radial-gradient(ellipse 212px 158px at var(--body-position, 50% 50%), #000 60%, transparent 100%),
-    radial-gradient(ellipse 133px 107px at var(--tail-position, 50% 50%), #000 52%, transparent 100%);
-  opacity: 0;
-  transition: opacity .26s ease-out;
+    var(--campus-photo) var(--photo-position, center) / cover no-repeat,
+    var(--bg);
+  opacity: 1;
+  filter: none;
+  animation: none;
+  mask-image: radial-gradient(circle at var(--reveal-position, 50% 50%),
+    transparent calc(var(--hero-reveal-size, 0px) * .72), #000 var(--hero-reveal-size, 0px));
+  transition: --hero-reveal-size .22s ease-out, opacity .28s ease-out;
 }
+.hero .hero-media::after { display: none; }
 @media (any-hover: hover) and (any-pointer: fine) and (prefers-reduced-motion: no-preference) {
-  :root:not([data-motion="paused"]) .hero-liquid[data-tracking] { opacity: 1; }
+  :root:not([data-motion="paused"]) .hero-media[data-tracking] { --hero-reveal-size: 155px; }
 }
-.hero[data-photo-open] .hero-liquid { opacity: 1; mask-image: none; }
-[data-motion="paused"] .hero-liquid { transition: none; }
+.hero[data-artwork-open] .hero-media { opacity: 0; }
+[data-motion="paused"] .hero-media { transition: none; }
 .hero .hero-topline, .hero .hero-baseline, .hero-copy { z-index: 3; }
 .hero-topline { display: flex; align-items: center; justify-content: space-between; font: .65rem var(--font-mono); letter-spacing: .07em; color: var(--ink-muted); padding-bottom: 16px; border-bottom: 1px solid var(--border); }
 .hero-photo-toggle, .bf-flip-button {
@@ -98,7 +109,7 @@ header.scrolled { background: color-mix(in srgb, var(--bg) 92%, transparent); bo
 .hero-copy .hero-cta { margin-top: 28px; }
 .hero-contact { display: inline-flex; align-items: center; gap: 12px; font-size: .85rem; border-bottom: 1px solid var(--border-strong); padding: 12px 0; }
 .hero-contact svg { width: 16px; }
-.hero-art { min-width: 0; animation: art-entrance 1.5s var(--ease-premium) both; }
+.hero-art { z-index: 1; min-width: 0; animation: art-entrance 1.5s var(--ease-premium) both; }
 @keyframes art-entrance { from { opacity: 0; transform: translateY(30px) rotate(-8deg); } to { opacity: 1; transform: none; } }
 .orbital-field { width: 100%; aspect-ratio: 1; position: relative; display: grid; place-items: center; perspective: 900px; background: radial-gradient(ellipse, var(--glow), transparent 68%); }
 .orbital-field::before, .orbital-field::after { content: ''; position: absolute; background: var(--border); }
@@ -223,8 +234,9 @@ footer { background: color-mix(in srgb, var(--surface) 60%, transparent); }
   .hero-meta { flex-direction: row; }.hero-baseline { gap: 14px; }.hero-index { font-size: .53rem; }.hero-baseline .hero-scroll { font-size: .55rem; letter-spacing: .1em; }
   .explore-grid { grid-template-columns: 1fr; }.explore-card { min-height: 200px; }.hero-stats { padding: 14px; }.hero-stats .stat { padding: 16px 8px; }.page-head { padding-top: 125px; }
   .pointer-light { display: none; }.photo-wall { gap: 14px; }.wc-body { padding: 22px; }.hero-art-caption { margin-bottom: 15px; }
-  .hero .hero-liquid {
-    --photo-scrim: linear-gradient(180deg, color-mix(in srgb, var(--bg) 88%, transparent) 46%, transparent 75%);
+  .hero .hero-media {
+    --photo-position: 14% center;
+    --photo-scrim: linear-gradient(180deg, color-mix(in srgb, var(--bg) 88%, transparent) 35%, transparent 75%);
   }
 }
 @media (prefers-reduced-motion: reduce) {

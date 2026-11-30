@@ -5,77 +5,50 @@ import { ArrowRight, ArrowUpRight } from './Icons'
 export default function Hero() {
   const heroRef = useRef(null)
   const photoRef = useRef(null)
-  const [photoOpen, setPhotoOpen] = useState(false)
+  const [showArtwork, setShowArtwork] = useState(false)
 
   useEffect(() => {
+    if (showArtwork) return
+
     const hero = heroRef.current
     const photo = photoRef.current
     const motion = window.matchMedia('(any-hover: hover) and (any-pointer: fine) and (prefers-reduced-motion: no-preference)')
-    const layers = [
-      { name: 'lead', rate: .55 },
-      { name: 'body', rate: .22 },
-      { name: 'tail', rate: .11 },
-    ]
     let frame = 0
-    let pointer
 
-    const hide = () => {
+    const clearReveal = () => {
       cancelAnimationFrame(frame)
-      frame = 0
-      pointer = undefined
       delete photo.dataset.tracking
     }
-    const draw = () => {
-      frame = 0
-      if (!motion.matches || document.documentElement.dataset.motion === 'paused') {
-        hide()
-        return
-      }
-      let settling = false
-      for (const layer of layers) {
-        const dx = pointer.x - layer.x
-        const dy = pointer.y - layer.y
-        const distance = Math.hypot(dx, dy)
-        // Keep the lobes connected when the pointer jumps across the hero.
-        const step = distance > 1 ? Math.max(layer.rate, 1 - 110 / distance) : 1
-        layer.x += dx * step
-        layer.y += dy * step
-        photo.style.setProperty(`--${layer.name}-position`, `${layer.x.toFixed(1)}px ${layer.y.toFixed(1)}px`)
-        settling ||= step < 1
-      }
-      photo.dataset.tracking = ''
-      if (settling) frame = requestAnimationFrame(draw)
-    }
-    const move = (event) => {
-      if (!motion.matches || event.pointerType === 'touch' || document.documentElement.dataset.motion === 'paused' || photoOpen) return
-      const bounds = hero.getBoundingClientRect()
-      const next = { x: event.clientX - bounds.left, y: event.clientY - bounds.top }
-      if (!pointer) layers.forEach(layer => Object.assign(layer, next))
-      pointer = next
-      if (!frame) frame = requestAnimationFrame(draw)
+    const moveReveal = (event) => {
+      if (!motion.matches || event.pointerType === 'touch' || document.documentElement.dataset.motion === 'paused') return
+      cancelAnimationFrame(frame)
+      frame = requestAnimationFrame(() => {
+        const { left, top } = hero.getBoundingClientRect()
+        photo.style.setProperty('--reveal-position', `${event.clientX - left}px ${event.clientY - top}px`)
+        photo.dataset.tracking = ''
+      })
     }
 
-    hero.addEventListener('pointermove', move, { passive: true })
-    hero.addEventListener('pointerleave', hide)
-    hero.addEventListener('pointercancel', hide)
-    motion.addEventListener('change', hide)
+    hero.addEventListener('pointermove', moveReveal, { passive: true })
+    hero.addEventListener('pointerleave', clearReveal)
+    hero.addEventListener('pointercancel', clearReveal)
+    motion.addEventListener('change', clearReveal)
     return () => {
-      hide()
-      hero.removeEventListener('pointermove', move)
-      hero.removeEventListener('pointerleave', hide)
-      hero.removeEventListener('pointercancel', hide)
-      motion.removeEventListener('change', hide)
+      clearReveal()
+      hero.removeEventListener('pointermove', moveReveal)
+      hero.removeEventListener('pointerleave', clearReveal)
+      hero.removeEventListener('pointercancel', clearReveal)
+      motion.removeEventListener('change', clearReveal)
     }
-  }, [photoOpen])
+  }, [showArtwork])
 
   return (
-    <section id="home" className="hero" data-screen-label="Hero" ref={heroRef} data-photo-open={photoOpen ? '' : undefined}>
-      <div className="hero-media" aria-hidden="true" />
-      <div id="campus-photo" className="hero-liquid" ref={photoRef} aria-hidden="true" />
+    <section id="home" className="hero" data-screen-label="Hero" ref={heroRef} data-artwork-open={showArtwork ? '' : undefined}>
+      <div className="hero-media" ref={photoRef} aria-hidden="true" />
       <div className="hero-topline">
-        <button type="button" className="hero-photo-toggle" aria-pressed={photoOpen} aria-controls="campus-photo" onClick={() => setPhotoOpen(open => !open)}>
+        <button type="button" className="hero-photo-toggle" aria-pressed={showArtwork} onClick={() => setShowArtwork(open => !open)}>
           <span className="hero-photo-indicator" aria-hidden="true" />
-          Reveal campus photo
+          Reveal orbital artwork
         </button>
         <span>Based in the SF Bay Area ↗</span>
       </div>
