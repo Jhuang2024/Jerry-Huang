@@ -1,7 +1,7 @@
 # jerry-huang.com
 
 Jerry Huang’s portfolio, built with React, React Router and Vite. Seven pages
-share a warm copper visual system, orbital hero artwork, ambient motion,
+share a warm copper visual system, a homepage portrait reveal, ambient motion,
 animated project visuals, scroll reveals and light/dark themes. The header
 includes a pause control; reduced-motion preferences are respected.
 

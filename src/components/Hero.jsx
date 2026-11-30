@@ -5,10 +5,10 @@ import { ArrowRight, ArrowUpRight } from './Icons'
 export default function Hero() {
   const heroRef = useRef(null)
   const photoRef = useRef(null)
-  const [showArtwork, setShowArtwork] = useState(false)
+  const [showPortrait, setShowPortrait] = useState(false)
 
   useEffect(() => {
-    if (showArtwork) return
+    if (showPortrait) return
 
     const hero = heroRef.current
     const photo = photoRef.current
@@ -40,15 +40,15 @@ export default function Hero() {
       hero.removeEventListener('pointercancel', clearReveal)
       motion.removeEventListener('change', clearReveal)
     }
-  }, [showArtwork])
+  }, [showPortrait])
 
   return (
-    <section id="home" className="hero" data-screen-label="Hero" ref={heroRef} data-artwork-open={showArtwork ? '' : undefined}>
+    <section id="home" className="hero" data-screen-label="Hero" ref={heroRef} data-portrait-open={showPortrait ? '' : undefined}>
       <div className="hero-media" ref={photoRef} aria-hidden="true" />
       <div className="hero-topline">
-        <button type="button" className="hero-photo-toggle" aria-pressed={showArtwork} onClick={() => setShowArtwork(open => !open)}>
+        <button type="button" className="hero-photo-toggle" aria-pressed={showPortrait} aria-controls="hero-portrait" onClick={() => setShowPortrait(open => !open)}>
           <span className="hero-photo-indicator" aria-hidden="true" />
-          Reveal orbital artwork
+          Reveal portrait
         </button>
         <span>Based in the SF Bay Area ↗</span>
       </div>
@@ -66,15 +66,15 @@ export default function Hero() {
             <Link className="hero-contact" to="/contact">Let’s talk <ArrowUpRight /></Link>
           </div>
         </div>
-        <div className="hero-art" aria-hidden="true">
-          <div className="orbital-field">
-            <div className="orbit orbit-one"><i /></div><div className="orbit orbit-two"><i /></div><div className="orbit orbit-three"><i /></div>
-            <div className="orb-core"><div className="orb-latitude" /><div className="orb-longitude" /><span>JH</span></div>
-            <span className="orb-label label-top">01 / INTELLIGENCE</span><span className="orb-label label-bottom">02 / IMPACT</span>
-            <span className="orb-coordinate">37.87° N · 122.26° W</span>
-          </div>
-          <div className="hero-art-caption"><span className="art-dot" />Systems in motion<span>Always building ↗</span></div>
-        </div>
+        <img
+          id="hero-portrait"
+          className="hero-portrait"
+          src="/assets/images/jerry-huang-hero-portrait.webp"
+          alt="Jerry Huang seated in a suit in front of a presentation screen"
+          aria-hidden={!showPortrait}
+          width="770"
+          height="962"
+        />
       </div>
       <div className="hero-baseline"><span className="hero-index">PORTFOLIO / JERRY HUANG</span><a className="hero-scroll" href="#overview">Scroll to discover <ArrowRight /></a></div>
     </section>
