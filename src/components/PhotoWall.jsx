@@ -8,7 +8,19 @@ import { useModal } from '../hooks/useModal'
 /* Amateur-photography wall: a uniform 4:5 grid in the site's monochrome
    treatment, color on hover. Click a frame to expand it in a lightbox. */
 export default function PhotoWall() {
-  const [activeIndex, setActiveIndex] = useState(null)
+  const [activePhoto, setActivePhoto] = useState(null)
+
+  const expandPhoto = (event, index) => {
+    const { left, top, width, height } = event.currentTarget.getBoundingClientRect()
+    const offset = (center, viewport) => Math.max(-76, Math.min(76, (center - viewport / 2) * 0.25))
+    setActivePhoto({
+      index,
+      style: event.detail > 0 ? {
+        '--photo-entry-x': `${offset(left + width / 2, window.innerWidth)}px`,
+        '--photo-entry-y': `${offset(top + height / 2, window.innerHeight)}px`,
+      } : undefined,
+    })
+  }
 
   return (
     <Section
@@ -25,7 +37,7 @@ export default function PhotoWall() {
             <button
               type="button"
               className="photo-expand"
-              onClick={() => setActiveIndex(i)}
+              onClick={(event) => expandPhoto(event, i)}
               aria-label={`Expand photo: ${photo.caption}`}
             >
               <img src={photo.src} alt={photo.alt} loading="lazy" />
@@ -34,14 +46,15 @@ export default function PhotoWall() {
           </figure>
         ))}
       </div>
-      <PhotoLightbox index={activeIndex} onClose={() => setActiveIndex(null)} onNavigate={setActiveIndex} />
+      <PhotoLightbox activePhoto={activePhoto} onClose={() => setActivePhoto(null)} setActivePhoto={setActivePhoto} />
     </Section>
   )
 }
 
 /* Expanded-photo lightbox with overlay, Escape close, arrow-key prev/next,
    and focus trap, following the ProjectDrawer open/close orchestration. */
-function PhotoLightbox({ index, onClose, onNavigate }) {
+function PhotoLightbox({ activePhoto, onClose, setActivePhoto }) {
+  const index = activePhoto?.index ?? null
   const boxRef = useRef(null)
   const closeBtnRef = useRef(null)
   const closeRef = useRef(onClose)
@@ -49,25 +62,29 @@ function PhotoLightbox({ index, onClose, onNavigate }) {
   const stableClose = useCallback(() => closeRef.current(), [])
   useModal(index !== null, boxRef, stableClose, closeBtnRef)
   const count = PHOTOGRAPHY.length
+  const navigate = useCallback((step) => {
+    setActivePhoto(current => current && {
+      index: (current.index + step + count) % count,
+      direction: step > 0 ? 'next' : 'prev',
+    })
+  }, [count, setActivePhoto])
+
   useEffect(() => {
     if (index === null) return
     const onKey = e => {
-      if (e.key === 'ArrowRight') { e.preventDefault(); onNavigate((index + 1) % count) }
-      if (e.key === 'ArrowLeft') { e.preventDefault(); onNavigate((index - 1 + count) % count) }
+      if (e.key === 'ArrowRight') { e.preventDefault(); navigate(1) }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); navigate(-1) }
     }
     document.addEventListener('keydown', onKey)
     return () => document.removeEventListener('keydown', onKey)
-  }, [index, count, onNavigate])
+  }, [index, navigate])
   if (index === null) return null
-  const current = index
-  const visible = true
-  const photo = PHOTOGRAPHY[current]
+  const photo = PHOTOGRAPHY[index]
 
-  // Portaled to <body>: the page-transition wrapper keeps a transform applied,
-  // which would otherwise become the containing block for position: fixed.
+  // Portal to <body> so the route transform cannot contain the fixed overlay.
   return createPortal(
     <div
-      className={`photo-lightbox${visible ? ' show' : ''}`}
+      className="photo-lightbox show"
       ref={boxRef}
       role="dialog"
       aria-modal="true"
@@ -80,25 +97,29 @@ function PhotoLightbox({ index, onClose, onNavigate }) {
       </button>
       <button
         className="lightbox-nav prev"
-        onClick={(e) => { e.stopPropagation(); onNavigate((current - 1 + count) % count) }}
+        onClick={(e) => { e.stopPropagation(); navigate(-1) }}
         aria-label="Previous photo"
       >
         <ArrowRight />
       </button>
       <figure onClick={(e) => e.stopPropagation()}>
         <img
+          key={photo.src}
           src={photo.full ?? photo.src}
           className={photo.full ? 'full-res' : undefined}
+          data-photo-entry={activePhoto.direction ?? 'open'}
+          style={activePhoto.style}
+          onLoad={(event) => { event.currentTarget.dataset.loaded = '' }}
           alt={photo.alt}
         />
         <figcaption>
           {photo.caption}
-          <span className="lightbox-count">{current + 1} / {count}</span>
+          <span className="lightbox-count">{index + 1} / {count}</span>
         </figcaption>
       </figure>
       <button
         className="lightbox-nav next"
-        onClick={(e) => { e.stopPropagation(); onNavigate((current + 1) % count) }}
+        onClick={(e) => { e.stopPropagation(); navigate(1) }}
         aria-label="Next photo"
       >
         <ArrowRight />

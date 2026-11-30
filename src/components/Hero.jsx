@@ -1,7 +1,43 @@
+import { useEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowRight, ArrowUpRight } from './Icons'
 
 export default function Hero() {
+  const fieldRef = useRef(null)
+
+  useEffect(() => {
+    const field = fieldRef.current
+    const motion = window.matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)')
+    let frame = 0
+
+    const move = (event) => {
+      if (!motion.matches || event.pointerType === 'touch' || document.documentElement.dataset.motion === 'paused') return
+      cancelAnimationFrame(frame)
+      frame = requestAnimationFrame(() => {
+        const bounds = field.getBoundingClientRect()
+        field.style.setProperty('--reveal-x', `${event.clientX - bounds.left}px`)
+        field.style.setProperty('--reveal-y', `${event.clientY - bounds.top}px`)
+        field.dataset.revealing = ''
+      })
+    }
+    const hide = () => {
+      cancelAnimationFrame(frame)
+      delete field.dataset.revealing
+    }
+
+    field.addEventListener('pointermove', move, { passive: true })
+    field.addEventListener('pointerleave', hide)
+    field.addEventListener('pointercancel', hide)
+    motion.addEventListener('change', hide)
+    return () => {
+      hide()
+      field.removeEventListener('pointermove', move)
+      field.removeEventListener('pointerleave', hide)
+      field.removeEventListener('pointercancel', hide)
+      motion.removeEventListener('change', hide)
+    }
+  }, [])
+
   return (
     <section id="home" className="hero" data-screen-label="Hero">
       <div className="hero-media" aria-hidden="true" />
@@ -21,7 +57,8 @@ export default function Hero() {
           </div>
         </div>
         <div className="hero-art" aria-hidden="true">
-          <div className="orbital-field">
+          <div className="orbital-field" ref={fieldRef}>
+            <div className="orbital-photo" />
             <div className="orbit orbit-one"><i /></div><div className="orbit orbit-two"><i /></div><div className="orbit orbit-three"><i /></div>
             <div className="orb-core"><div className="orb-latitude" /><div className="orb-longitude" /><span>JH</span></div>
             <span className="orb-label label-top">01 / INTELLIGENCE</span><span className="orb-label label-bottom">02 / IMPACT</span>
