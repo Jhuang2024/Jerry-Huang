@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { SITE } from '../data/site'
 import { prefersReducedMotion } from '../lib/media'
 import { ArrowUpRight } from './Icons'
@@ -12,8 +12,10 @@ import MagneticButton from './MagneticButton'
    the projects page. */
 export default function BuildFeature({ num = '01', brief = false }) {
   const sectionRef = useRef(null)
+  const [showStage, setShowStage] = useState(false)
 
   useEffect(() => {
+    if (brief) return
     const el = sectionRef.current
     if (!el) return
     if (prefersReducedMotion()) {
@@ -27,14 +29,33 @@ export default function BuildFeature({ num = '01', brief = false }) {
     }, { threshold: 0.4 })
     obs.observe(el)
     return () => obs.disconnect()
-  }, [])
+  }, [brief])
 
   return (
     <section id="build" className="section build-feature" data-screen-label="Current Build" ref={sectionRef}>
       <div className="bf-panel reveal">
-        <div className="bf-graphic" aria-hidden="true">
-          <div className="bf-logo"></div>
-        </div>
+        {brief ? (
+          <div className="bf-flip-scene">
+            <div className="bf-flip" id="helicyn-build-stage" data-flipped={showStage ? '' : undefined}>
+              <div className="bf-flip-face bf-flip-front" aria-hidden="true">
+                <div className="bf-logo" />
+              </div>
+              <div className="bf-flip-face bf-flip-back" aria-hidden={!showStage}>
+                <span className="bf-flip-label">Build stage</span>
+                <strong>Early · 0→1</strong>
+                <span>Machine-learning infrastructure</span>
+              </div>
+            </div>
+            <button type="button" className="bf-flip-button" aria-controls="helicyn-build-stage" aria-expanded={showStage} onClick={() => setShowStage(stage => !stage)}>
+              {showStage ? 'Flip to logo' : 'Flip to see build stage'}
+              <ArrowUpRight />
+            </button>
+          </div>
+        ) : (
+          <div className="bf-graphic" aria-hidden="true">
+            <div className="bf-logo" />
+          </div>
+        )}
         <div className="bf-content">
           <span className="eyebrow"><span className="sec-num">({num})</span>Current build</span>
           <h2>Helicyn</h2>

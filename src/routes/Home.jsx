@@ -17,10 +17,10 @@ export default function Home() {
   return (
     <>
       <Hero />
+      <BuildFeature num="01" brief />
       <TextMarquee />
       <Overview />
       <LogoMarquee />
-      <BuildFeature num="01" brief />
       <WorkSection
         limit={2}
         num="02"
