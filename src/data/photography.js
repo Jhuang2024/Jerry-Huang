@@ -74,12 +74,6 @@ export const PHOTOGRAPHY = [
     caption: 'Tengwang Pavilion, Nanchang',
   },
   {
-    src: '/assets/images/photography/jerry-huang-photo-jiangxi.webp',
-    full: '/assets/images/photography/jerry-huang-photo-jiangxi-full.webp',
-    alt: 'Rice paddies running out to low mountains under heavy clouds, seen from a train window in rural Jiangxi',
-    caption: 'Rural Jiangxi',
-  },
-  {
     src: '/assets/images/photography/jerry-huang-photo-palace-fine-arts.webp',
     full: '/assets/images/photography/jerry-huang-photo-palace-fine-arts-full.webp',
     alt: 'The Palace of Fine Arts reflected in its lagoon, San Francisco',
@@ -98,9 +92,33 @@ export const PHOTOGRAPHY = [
     caption: 'Downtown San Francisco',
   },
   {
-    src: '/assets/images/photography/jerry-huang-photo-wing-sunset.webp',
-    full: '/assets/images/photography/jerry-huang-photo-wing-sunset-full.webp',
-    alt: 'Pink sundown clouds over an airplane wing',
-    caption: 'Pink sundown from the plane',
+    src: '/assets/images/photography/jerry-huang-photo-la-jolla.webp',
+    full: '/assets/images/photography/jerry-huang-photo-la-jolla-full.webp',
+    alt: 'Waves washing over a rocky shoreline as the sun sets over the Pacific',
+    caption: 'La Jolla Beach, San Diego',
+  },
+  {
+    src: '/assets/images/photography/jerry-huang-photo-santa-monica.webp',
+    full: '/assets/images/photography/jerry-huang-photo-santa-monica-full.webp',
+    alt: 'Seabirds and beachgoers silhouetted against a golden sunset and reflected in wet sand',
+    caption: 'Santa Monica Beach',
+  },
+  {
+    src: '/assets/images/photography/jerry-huang-photo-downtown-la.webp',
+    full: '/assets/images/photography/jerry-huang-photo-downtown-la-full.webp',
+    alt: 'The Downtown Los Angeles skyline and surrounding neighborhoods under an orange sky',
+    caption: 'Downtown Los Angeles',
+  },
+  {
+    src: '/assets/images/photography/jerry-huang-photo-hollywood-sign.webp',
+    full: '/assets/images/photography/jerry-huang-photo-hollywood-sign-full.webp',
+    alt: 'The Hollywood Sign catching the last sunlight on Mount Lee',
+    caption: 'Hollywood Sign',
+  },
+  {
+    src: '/assets/images/photography/jerry-huang-photo-aston-martin-amr23.webp',
+    full: '/assets/images/photography/jerry-huang-photo-aston-martin-amr23-full.webp',
+    alt: 'A green number 14 Aston Martin AMR23 Formula 1 car on display',
+    caption: 'Aston Martin AMR23',
   },
 ]
