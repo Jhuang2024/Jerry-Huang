@@ -43,26 +43,29 @@ const base = process.env.SITE_TEST_URL || 'http://127.0.0.1:5173'
   await page.keyboard.press('Escape')
   assert(await page.evaluate(()=>!document.getElementById('root').inert && document.body.style.overflow !== 'hidden'))
   await page.goto(base+'/photography')
+  const firstPhotos = ['Yosemite Falls', 'Santa Monica Beach', 'Stars over Yosemite', 'Tengwang Pavilion, Nanchang']
+  assert.deepEqual((await page.locator('.photo-wall figcaption').allTextContents()).slice(0, firstPhotos.length), firstPhotos)
   await page.locator('.photo-expand').first().click()
   await page.keyboard.press('ArrowLeft')
   assert.equal(await page.locator('.lightbox-count').textContent(), '21 / 21')
+  await page.keyboard.press('ArrowRight')
+  await page.keyboard.press('ArrowRight')
+  await page.getByRole('dialog', {name:'Expanded photo: Santa Monica Beach'}).waitFor()
   await page.keyboard.press('Tab')
   assert(await page.evaluate(()=>document.activeElement.closest('.photo-lightbox') !== null))
   await page.keyboard.press('Escape')
   await page.setViewportSize({width:390,height:844})
-  const newPhotos = ['La Jolla Beach, San Diego', 'Santa Monica Beach', 'Downtown Los Angeles', 'Hollywood Sign', 'Aston Martin AMR23', 'Stars over Yosemite', 'Yosemite Falls']
-  assert.deepEqual((await page.locator('.photo-wall figcaption').allTextContents()).slice(-newPhotos.length), newPhotos)
-  await page.getByRole('button', {name:'Expand photo: La Jolla Beach, San Diego'}).click()
-  for (const [index, caption] of newPhotos.entries()) {
-    if (index) await page.keyboard.press('ArrowRight')
+  const fullSizePhotos = ['La Jolla Beach, San Diego', 'Santa Monica Beach', 'Downtown Los Angeles', 'Hollywood Sign', 'Aston Martin AMR23', 'Stars over Yosemite', 'Yosemite Falls']
+  for (const [index, caption] of fullSizePhotos.entries()) {
+    await page.getByRole('button', {name:`Expand photo: ${caption}`, exact:true}).click()
     const image = page.getByRole('dialog', {name:`Expanded photo: ${caption}`}).locator('img')
     await image.evaluate(img => img.decode())
     const {width, height} = await image.evaluate(img => ({width:img.naturalWidth,height:img.naturalHeight}))
     assert(Math.max(width, height) >= 1152 && Math.min(width, height) >= 864, `full-resolution photo: ${caption}`)
     if (index < 2) assert(width > height, `upright landscape photo: ${caption}`)
     if (caption.includes('Yosemite')) assert(height > width, `upright portrait photo: ${caption}`)
+    await page.keyboard.press('Escape')
   }
-  await page.keyboard.press('Escape')
   await page.setViewportSize({width:1440,height:1000})
   await page.goto(base+'/about')
   await page.getByRole('tab').first().click()
