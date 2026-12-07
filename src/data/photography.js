@@ -26,12 +26,6 @@ export const PHOTOGRAPHY = [
     caption: 'Detroit from across the river',
   },
   {
-    src: '/assets/images/photography/jerry-huang-photo-horizon.webp',
-    full: '/assets/images/photography/jerry-huang-photo-horizon-full.webp',
-    alt: 'Sundown fading over the horizon on the West Coast',
-    caption: 'Sundown on the West Coast',
-  },
-  {
     src: '/assets/images/photography/jerry-huang-photo-valley.webp',
     full: '/assets/images/photography/jerry-huang-photo-valley-full.webp',
     alt: 'The Jurassic Park ranch valley winding under heavy clouds in Hawaii',

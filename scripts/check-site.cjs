@@ -45,7 +45,7 @@ const base = process.env.SITE_TEST_URL || 'http://127.0.0.1:5173'
   await page.goto(base+'/photography')
   await page.locator('.photo-expand').first().click()
   await page.keyboard.press('ArrowLeft')
-  assert.equal(await page.locator('.lightbox-count').textContent(), '22 / 22')
+  assert.equal(await page.locator('.lightbox-count').textContent(), '21 / 21')
   await page.keyboard.press('Tab')
   assert(await page.evaluate(()=>document.activeElement.closest('.photo-lightbox') !== null))
   await page.keyboard.press('Escape')
