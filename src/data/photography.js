@@ -121,4 +121,16 @@ export const PHOTOGRAPHY = [
     alt: 'A green number 14 Aston Martin AMR23 Formula 1 car on display',
     caption: 'Aston Martin AMR23',
   },
+  {
+    src: '/assets/images/photography/jerry-huang-photo-yosemite-stars.webp',
+    full: '/assets/images/photography/jerry-huang-photo-yosemite-stars-full.webp',
+    alt: 'Stars over a silhouetted ridgeline in Yosemite under a deep blue sky',
+    caption: 'Stars over Yosemite',
+  },
+  {
+    src: '/assets/images/photography/jerry-huang-photo-yosemite-falls.webp',
+    full: '/assets/images/photography/jerry-huang-photo-yosemite-falls-full.webp',
+    alt: 'Yosemite Falls cascading beside a pine forest and sunlit granite cliffs',
+    caption: 'Yosemite Falls',
+  },
 ]
