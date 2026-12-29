@@ -3,6 +3,41 @@
 
 export const EXPERIENCE = [
   {
+    id: 'exp-helicyn',
+    evidenceId: 'helicyn-role',
+    featured: true,
+    logo: '/assets/images/helicyn_mark.png',
+    logoAlt: 'Helicyn',
+    darkLogo: true,
+    role: 'Founder & CEO',
+    org: 'Helicyn',
+    meta: '2026–Present · San Francisco Bay Area',
+    bullets: [
+      ['Founded Helicyn to build ', { b: 'autonomous optimization for AI data center infrastructure' }, '.'],
+      ['Developing machine-learning models to forecast workloads and inform resource allocation and operational decisions.'],
+      ['Leading technical development, product strategy, and early customer and investor outreach.'],
+    ],
+    tags: [{ label: 'Founder', kind: true }, { label: 'AI Infrastructure' }, { label: 'Machine Learning' }],
+    links: [{ label: 'Website', href: 'https://helicyn.com' }],
+  },
+  {
+    id: 'exp-genisom',
+    evidenceId: 'genisom',
+    featured: true,
+    logo: '/assets/images/genisom_ai_logo.webp',
+    logoAlt: 'Genisom AI',
+    role: 'AI Engineer Intern',
+    org: 'Genisom AI',
+    meta: 'Winter 2026 · Beijing, China',
+    bullets: [
+      ['Researching ', { b: 'vision-language-action (VLA) models' }, ' for embodied AI and robotics.'],
+      ['Evaluating pretrained robot policies and investigating data collection, model training, action prediction, and task execution.'],
+      ['Prototyping sequential robot commands and assessing execution behavior in practical tests.'],
+    ],
+    tags: [{ label: 'Technical', kind: true }, { label: 'Embodied AI' }, { label: 'Robotics' }, { label: 'VLA' }],
+    links: [],
+  },
+  {
     id: 'exp-empoweraim',
     evidenceId: 'empoweraim',
     featured: true,

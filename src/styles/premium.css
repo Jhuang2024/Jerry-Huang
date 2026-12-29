@@ -122,8 +122,9 @@
   .explore-card { grid-template-columns: 1.7rem 1fr; gap: .5rem .8rem; }
   .overview-top { gap: 1.35rem; }
   .overview-portrait { width: 132px; aspect-ratio: 4 / 5; }
-  .stat { padding-right: .5rem; padding-bottom: 1.4rem; }
-  .stat .lbl { font-size: .6rem; }
+  .stat .num, .stat .num .suffix { font-size: clamp(1.65rem, 7.4vw, 2.5rem); }
+  .stat { padding-right: .5rem; padding-bottom: .6rem; }
+  .stat .lbl { font-size: .58rem; letter-spacing: .06em; }
   .bf-flip-back span:last-child { font-size: .78rem; }
   main > .hero-cta { padding-inline: var(--gutter); }
 }

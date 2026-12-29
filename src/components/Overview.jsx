@@ -21,13 +21,14 @@ export default function Overview() {
       const target = parseFloat(el.dataset.count)
       const prefix = el.dataset.prefix || ''
       const suffix = el.dataset.suffix || ''
+      const display = el.dataset.display
       const dur = 1400
       const start = performance.now()
       const step = (now) => {
         const p = Math.min((now - start) / dur, 1)
         const eased = 1 - Math.pow(1 - p, 3)
         const val = Math.round(target * eased)
-        el.innerHTML = prefix + val.toLocaleString() + (suffix ? `<span class="suffix">${suffix}</span>` : '')
+        el.innerHTML = prefix + (p < 1 ? val.toLocaleString() : display) + (suffix ? `<span class="suffix">${suffix}</span>` : '')
         if (p < 1) rafIds.push(requestAnimationFrame(step))
       }
       rafIds.push(requestAnimationFrame(step))
@@ -71,7 +72,7 @@ export default function Overview() {
       <div className="hero-stats reveal" data-delay="2" ref={statsRef}>
         {HERO_STATS.map((s) => (
           <div className="stat" key={s.label}>
-            <div className="num" data-count={s.count} data-prefix={s.prefix} data-suffix={s.suffix}>
+            <div className="num" data-count={s.count} data-display={s.display} data-prefix={s.prefix} data-suffix={s.suffix}>
               {s.prefix}{s.display}<span className="suffix">{s.suffix}</span>
             </div>
             <div className="lbl">{s.label}</div>

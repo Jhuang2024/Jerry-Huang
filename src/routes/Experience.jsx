@@ -8,7 +8,7 @@ import { usePageMeta } from '../hooks/usePageMeta'
 export default function Experience() {
   usePageMeta({
     title: 'Experience · Jerry Huang',
-    description: 'EmpowerAIM, KidsToKids, AWS, UPenn ESAP, SHAD Canada, UCC: leadership, internships, awards, and the builder stack behind them.',
+    description: 'Helicyn, Genisom AI, EmpowerAIM, KidsToKids, AWS, UPenn ESAP, SHAD Canada, UCC: leadership, internships, awards, and the builder stack behind them.',
     path: '/experience',
   })
 

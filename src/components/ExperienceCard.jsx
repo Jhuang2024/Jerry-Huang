@@ -9,7 +9,7 @@ export default function ExperienceCard({ item }) {
 
   return (
     <div className={`tl-item${item.featured ? ' tl-item--featured' : ''} reveal`} id={item.id} data-ev-id={item.evidenceId}>
-      <div className={`tl-logo${loaded ? '' : ' img-skeleton'}`}>
+      <div className={`tl-logo${item.darkLogo ? ' tl-logo--dark' : ''}${loaded ? '' : ' img-skeleton'}`}>
         <img src={item.logo} alt={item.logoAlt} onLoad={() => setLoaded(true)} />
       </div>
       <div className="tl-card">

@@ -5,8 +5,9 @@ export const SKILL_CATEGORIES = [
   {
     title: 'AI / ML',
     skills: [
-      { label: 'Machine Learning', evidence: ['fish-id', 'build', 'aws', 'upenn-esap'] },
-      { label: 'Python', evidence: ['fish-id'] },
+      { label: 'Machine Learning', evidence: ['fish-id', 'build', 'genisom', 'aws', 'upenn-esap'] },
+      { label: 'Python', evidence: ['fish-id', 'genisom'] },
+      { label: 'Vision-language-action models', evidence: ['genisom'] },
       { label: 'CNNs', evidence: ['fish-id'] },
       { label: 'NLP', evidence: ['upenn-esap'] },
       { label: 'LLMs', evidence: ['social-analytics'] },
@@ -31,14 +32,14 @@ export const SKILL_CATEGORIES = [
     title: 'Product / Startup',
     skills: [
       { label: 'Product', evidence: ['build', 'swedule'] },
-      { label: 'Startup Leadership', evidence: ['build', 'empoweraim'] },
+      { label: 'Startup Leadership', evidence: ['build', 'helicyn-role', 'empoweraim'] },
     ],
   },
   {
     title: 'Leadership / Speaking',
     skills: [
       { label: 'Public Speaking', evidence: ['stage', 'empoweraim'] },
-      { label: 'Leadership', evidence: ['kidstokids', 'ucc', 'empoweraim'] },
+      { label: 'Leadership', evidence: ['helicyn-role', 'kidstokids', 'ucc', 'empoweraim'] },
     ],
   },
 ]

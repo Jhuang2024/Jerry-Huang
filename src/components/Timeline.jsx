@@ -41,7 +41,7 @@ export default function Timeline() {
   }, [])
 
   return (
-    <Section id="timeline" screenLabel="Experience" num="01" eyebrow="Experience" title="Leading, building, presenting." lead="From founding ventures in Toronto to technical work in the Bay Area. Helicyn is covered on the projects page as the current build.">
+    <Section id="timeline" screenLabel="Experience" num="01" eyebrow="Experience" title="Leading, building, presenting." lead="From founding ventures in Toronto and the Bay Area to technical work in Beijing.">
       <div className="timeline" ref={timelineRef}>
         <div className="timeline-fill" ref={fillRef} aria-hidden="true"></div>
         {EXPERIENCE.map((item) => <ExperienceCard key={item.id} item={item} />)}
