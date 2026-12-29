@@ -6,10 +6,10 @@ import { ArrowRight, ArrowUpRight, LinkedInIcon } from './Icons'
 export default function Hero() {
   const figureRef = useRef(null)
   const photoRef = useRef(null)
-  const [showPortrait, setShowPortrait] = useState(false)
+  const [showCampus, setShowCampus] = useState(false)
 
   useEffect(() => {
-    if (showPortrait) return
+    if (!showCampus) return
 
     const figure = figureRef.current
     const photo = photoRef.current
@@ -41,10 +41,10 @@ export default function Hero() {
       figure.removeEventListener('pointercancel', clearReveal)
       motion.removeEventListener('change', clearReveal)
     }
-  }, [showPortrait])
+  }, [showCampus])
 
   return (
-    <section id="home" className="hero" data-screen-label="Hero" data-portrait-open={showPortrait ? '' : undefined}>
+    <section id="home" className="hero" data-screen-label="Hero" data-campus-open={showCampus ? '' : undefined}>
       <div className="hero-copy">
         <div className="hero-meta">
           <a href={SITE.helicyn} target="_blank" rel="noopener noreferrer">Founder, Helicyn</a>
@@ -60,17 +60,20 @@ export default function Hero() {
         </div>
       </div>
 
-      <figure className="hero-photo" ref={figureRef}>
-        <img
-          id="hero-portrait"
-          className="hero-portrait"
-          src="/assets/images/jerry-huang-hero-portrait.webp"
-          alt="Jerry Huang seated in a suit in front of a presentation screen"
-          aria-hidden={!showPortrait}
-          width="770"
-          height="962"
-        />
-        <div className="hero-media" ref={photoRef} role="img" aria-label="Berkeley’s Campanile overlooking the Bay at sunset" aria-hidden={showPortrait} />
+      <figure className="hero-photo">
+        <div className="hero-frame" ref={figureRef}>
+          <img
+            id="hero-portrait"
+            className="hero-portrait"
+            src="/assets/images/jerry-huang-headshot.webp"
+            alt="Jerry Huang in a navy suit and light blue tie"
+            aria-hidden={showCampus}
+            fetchPriority="high"
+            width="1254"
+            height="1254"
+          />
+          <div className="hero-media" ref={photoRef} role="img" aria-label="Berkeley’s Campanile overlooking the Bay at sunset" aria-hidden={!showCampus} />
+        </div>
         <figcaption>
           <span className="hero-location">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
@@ -79,12 +82,12 @@ export default function Hero() {
             </svg>
             Based in the SF Bay Area
           </span>
-          <button type="button" className="hero-photo-toggle" aria-pressed={showPortrait} aria-controls="hero-portrait" onClick={() => setShowPortrait(open => !open)}>
+          <button type="button" className="hero-photo-toggle" aria-pressed={showCampus} aria-controls="hero-portrait" onClick={() => setShowCampus(open => !open)}>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
               <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7S2 12 2 12Z" />
               <circle cx="12" cy="12" r="3" />
             </svg>
-            {showPortrait ? 'Show campus' : 'Reveal portrait'}
+            {showCampus ? 'Show portrait' : 'Show campus'}
           </button>
         </figcaption>
       </figure>

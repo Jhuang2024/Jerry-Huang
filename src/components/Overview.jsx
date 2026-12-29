@@ -53,8 +53,9 @@ export default function Overview() {
       <div className="overview-top">
         <img
           className="overview-portrait reveal"
-          src="/assets/images/jerry-huang-headshot.webp"
-          alt="Portrait of Jerry Huang"
+          src="/assets/images/jerry-huang-hero-portrait.webp"
+          alt="Jerry Huang seated in a suit in front of a presentation screen"
+          loading="lazy"
         />
         <div className="overview-copy">
           <p className="eyebrow reveal">AI founder · Builder · Researcher · Speaker</p>

@@ -121,7 +121,7 @@
 @media (max-width: 720px) {
   .explore-card { grid-template-columns: 1.7rem 1fr; gap: .5rem .8rem; }
   .overview-top { gap: 1.35rem; }
-  .overview-portrait { width: 108px; aspect-ratio: 1; }
+  .overview-portrait { width: 132px; aspect-ratio: 4 / 5; }
   .stat { padding-right: .5rem; padding-bottom: 1.4rem; }
   .stat .lbl { font-size: .6rem; }
   .bf-flip-back span:last-child { font-size: .78rem; }

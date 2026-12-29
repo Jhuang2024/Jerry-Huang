@@ -371,16 +371,31 @@ body.menu-open .mobile-menu-nav a:nth-child(7) { animation-delay: 0.29s; }
 /* ===== HERO ===== */
 .hero {
   position: relative;
-  margin: 0 auto;
-  max-width: var(--content-max);
+  isolation: isolate;
+  --campus: url('/assets/images/jerry-huang-uc-berkeley-bg.webp');
   display: grid;
   grid-template-columns: 1.08fr 1fr;
   grid-template-rows: 1fr auto;
   align-items: center;
   gap: clamp(2.5rem, 7svh, 5rem) 5%;
   min-height: min(100svh, 970px);
-  padding: calc(var(--nav-h) + clamp(2rem, 6svh, 5rem)) var(--gutter) 1.5rem;
+  padding-block: calc(var(--nav-h) + clamp(2rem, 6svh, 5rem)) 1.5rem;
+  padding-inline: max(var(--gutter), (100% - var(--content-max)) / 2 + var(--gutter));
 }
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: var(--nav-h) 0 0 28%;
+  z-index: -1;
+  pointer-events: none;
+  background: var(--campus) left top / cover no-repeat;
+  filter: grayscale(.65);
+  opacity: .2;
+  mask-image: linear-gradient(transparent, #000 18%, #000a 58%, transparent 94%),
+    linear-gradient(90deg, transparent, #000 31%);
+  mask-composite: intersect;
+}
+[data-theme="light"] .hero::before { opacity: .2; }
 .hero-meta, .hero-baseline { animation: hero-fade-up .75s var(--ease-premium) both; }
 .hero-meta {
   display: flex;
@@ -440,8 +455,12 @@ body.menu-open .mobile-menu-nav a:nth-child(7) { animation-delay: 0.29s; }
 .hero-contact:hover, .hero-social:hover, .hero-scroll:hover { color: var(--accent); }
 .hero-contact svg, .hero-baseline svg, .hero-photo svg { width: 18px; height: 18px; }
 .hero-photo {
+  width: min(100%, clamp(375px, 87svh - var(--nav-h) - 155px, 540px));
+  justify-self: end;
+}
+.hero-frame {
   position: relative;
-  height: clamp(420px, min(66svh, 47vw), 660px);
+  aspect-ratio: 1;
   overflow: hidden;
   border-radius: var(--r-card);
   background: var(--surface);
@@ -453,7 +472,6 @@ body.menu-open .mobile-menu-nav a:nth-child(7) { animation-delay: 0.29s; }
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 60% 62%;
 }
 @property --hero-reveal-size {
   syntax: '<length>';
@@ -461,7 +479,8 @@ body.menu-open .mobile-menu-nav a:nth-child(7) { animation-delay: 0.29s; }
   initial-value: 0px;
 }
 .hero-media {
-  background: url('/assets/images/jerry-huang-uc-berkeley-bg.webp') 11% center / cover no-repeat;
+  background: var(--campus) 11% center / cover no-repeat;
+  opacity: 0;
   mask-image: radial-gradient(circle at var(--reveal-position, 50% 50%),
     transparent calc(var(--hero-reveal-size, 0px) * .72), #000 var(--hero-reveal-size, 0px));
   transition: --hero-reveal-size .22s ease-out, opacity .32s ease;
@@ -469,18 +488,15 @@ body.menu-open .mobile-menu-nav a:nth-child(7) { animation-delay: 0.29s; }
 @media (any-hover: hover) and (any-pointer: fine) and (prefers-reduced-motion: no-preference) {
   :root:not([data-motion="paused"]) .hero-media[data-tracking] { --hero-reveal-size: 155px; }
 }
-.hero[data-portrait-open] .hero-media { opacity: 0; }
+.hero[data-campus-open] .hero-media { opacity: 1; }
 [data-motion="paused"] .hero-media { transition: none; }
 .hero-photo figcaption {
-  position: absolute;
-  inset: auto 0 0;
-  padding: 5rem clamp(1rem, 2vw, 1.75rem) 1.3rem;
+  padding-top: .9rem;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 4px;
-  color: white;
-  background: linear-gradient(transparent, #08111e99 49%, #08111ee0);
+  color: var(--ink-soft);
   font-size: .83rem;
 }
 .hero-location, .hero-photo-toggle, .hero-scroll, .hero-social {
@@ -491,16 +507,15 @@ body.menu-open .mobile-menu-nav a:nth-child(7) { animation-delay: 0.29s; }
 .hero-photo-toggle {
   font: inherit;
   color: inherit;
-  background: #07111d33;
-  border: 1px solid #ffffff6b;
+  background: transparent;
+  border: 1px solid var(--border-strong);
   border-radius: 999px;
   padding: .6rem .85rem;
   min-height: 42px;
   cursor: pointer;
-  transition: background .2s;
+  transition: color .2s, border-color .2s;
 }
-.hero-photo-toggle:hover, .hero-photo-toggle[aria-pressed="true"] { background: #07111db3; }
-.hero-photo-toggle:focus-visible { outline-color: white; }
+.hero-photo-toggle:hover, .hero-photo-toggle[aria-pressed="true"] { color: var(--accent); border-color: currentColor; }
 .hero-baseline {
   grid-column: 1 / -1;
   display: flex;
@@ -517,7 +532,7 @@ body.menu-open .mobile-menu-nav a:nth-child(7) { animation-delay: 0.29s; }
 @media (max-width: 900px) {
   .hero { column-gap: 4%; }
   .hero-meta { font-size: .62rem; letter-spacing: .06em; }
-  .hero-photo figcaption { font-size: .74rem; padding-inline: .7rem; }
+  .hero-photo figcaption { font-size: .74rem; }
   .hero-photo-toggle { padding-inline: .6rem; }
   .hero-photo svg { width: 15px; }
   .hero-copy .hero-cta { gap: 1.2rem; }
@@ -528,9 +543,9 @@ body.menu-open .mobile-menu-nav a:nth-child(7) { animation-delay: 0.29s; }
   .hero-position { margin-top: 1.15rem; font-size: 1.55rem; }
   .hero-description { margin-top: .5rem; }
   .hero-copy .hero-cta { margin-top: 1.5rem; }
-  .hero-photo { height: clamp(310px, 88vw, 470px); }
-  .hero-portrait { object-position: 60% 53%; }
-  .hero-photo figcaption { padding-bottom: .8rem; }
+  .hero-photo { width: min(100%, 470px); justify-self: start; }
+  .hero::before { height: 480px; left: 33%; opacity: .14; }
+  .hero-photo figcaption { padding-top: .65rem; }
   .hero-baseline { padding-top: .85rem; }
 }
 @media (max-width: 370px) {
