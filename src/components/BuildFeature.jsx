@@ -33,7 +33,7 @@ export default function BuildFeature({ num = '01', brief = false }) {
 
   return (
     <section id="build" className="section build-feature" data-screen-label="Current Build" ref={sectionRef}>
-      <div className="bf-panel reveal">
+      <div className={brief ? 'bf-panel bf-brief reveal' : 'bf-panel reveal'}>
         {brief ? (
           <div className="bf-flip-scene">
             <div className="bf-flip" id="helicyn-build-stage" data-flipped={showStage ? '' : undefined}>
@@ -66,11 +66,13 @@ export default function BuildFeature({ num = '01', brief = false }) {
               <li>Always looking to meet new people and potential collaborators.</li>
             </ul>
           )}
-          <div className="tag-row">
-            <span className="tag tag-secondary">Machine Learning</span>
-            <span className="tag tag-outline">0→1</span>
-            <span className="tag">San Francisco</span>
-          </div>
+          {!brief && (
+            <div className="tag-row">
+              <span className="tag tag-secondary">Machine Learning</span>
+              <span className="tag tag-outline">0→1</span>
+              <span className="tag">San Francisco</span>
+            </div>
+          )}
           {!brief && (
             <div className="progress-block">
               <div className="progress-top"><span>Build stage</span><span>Early · 0→1</span></div>

@@ -3,11 +3,9 @@ import { Link } from 'react-router-dom'
 import { HERO_STATS } from '../data/home'
 import { SITE } from '../data/site'
 import { prefersReducedMotion } from '../lib/media'
-import { ArrowRight, ArrowUpRight } from './Icons'
+import { ArrowRight } from './Icons'
 
-/* The statement beat under the hero: lead, CTAs, and the count-up stat
-   strip. The HTML renders each stat's final value; the animation counts
-   over it and always lands back on that value. */
+/* Render final counts immediately and animate once when motion is enabled. */
 export default function Overview() {
   const statsRef = useRef(null)
 
@@ -59,24 +57,13 @@ export default function Overview() {
           alt="Portrait of Jerry Huang"
         />
         <div className="overview-copy">
+          <p className="eyebrow reveal">AI founder · Builder · Researcher · Speaker</p>
           <p className="hero-lead reveal">
-            Currently building <a className="lead-link" href={SITE.helicyn} target="_blank" rel="noopener noreferrer">Helicyn</a>,
-            a machine-learning startup in San Francisco, after founding EmpowerAIM, leading KidsToKids,
-            and presenting at UN and global forums along the way.
+            I’m building <a className="lead-link" href={SITE.helicyn} target="_blank" rel="noopener noreferrer">Helicyn</a>,
+            a machine-learning startup in San Francisco. I founded EmpowerAIM, led KidsToKids,
+            and presented at the United Nations and other global forums.
           </p>
-          <div className="hero-cta reveal" data-delay="1">
-            <Link className="btn btn-primary magnetic" to="/projects">
-              View work
-              <ArrowRight />
-            </Link>
-            <a className="btn btn-ghost magnetic" href={SITE.helicyn} target="_blank" rel="noopener noreferrer">
-              Visit Helicyn
-              <ArrowUpRight />
-            </a>
-            <Link className="btn btn-ghost magnetic" to="/contact">
-              Contact
-            </Link>
-          </div>
+          <Link className="hero-contact reveal" to="/about">More about me <ArrowRight /></Link>
         </div>
       </div>
 

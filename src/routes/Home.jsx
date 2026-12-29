@@ -1,7 +1,7 @@
 import BuildFeature from '../components/BuildFeature'
 import ExploreGrid from '../components/ExploreGrid'
 import Hero from '../components/Hero'
-import { LogoMarquee, TextMarquee } from '../components/Marquees'
+import { LogoMarquee } from '../components/Marquees'
 import Overview from '../components/Overview'
 import SectionCta from '../components/SectionCta'
 import WorkSection from '../components/WorkSection'
@@ -17,16 +17,15 @@ export default function Home() {
   return (
     <>
       <Hero />
-      <BuildFeature num="01" brief />
-      <TextMarquee />
       <Overview />
       <LogoMarquee />
+      <BuildFeature num="01" brief />
       <WorkSection
         limit={2}
         num="02"
         eyebrow="Featured work"
         title="Things I've built."
-        lead="Two case studies up front: the full set, plus the current build and the build graph, lives on the projects page."
+        lead="Two selected case studies. The projects page includes the full collection, my current work and a graph connecting projects to skills."
       >
         <SectionCta to="/projects">View all projects</SectionCta>
       </WorkSection>

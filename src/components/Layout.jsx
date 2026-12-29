@@ -11,8 +11,8 @@ import ToTop from './ToTop'
 import { useInteractionEffects } from '../hooks/useInteractionEffects'
 import { useRevealOnScroll } from '../hooks/useRevealOnScroll'
 
-/* Persistent shell around every routed page: ambient background layers,
-   header, mobile menu, ⌘K menu, dot rail, back-to-top, and footer. Also
+/* Persistent shell around every routed page: scroll progress,
+   header, mobile menu, ⌘K menu, back-to-top, and footer. Also
    hosts the site-wide interaction + reveal effects. */
 export default function Layout() {
   const location = useLocation()
