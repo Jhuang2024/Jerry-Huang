@@ -140,7 +140,7 @@ const base = process.env.SITE_TEST_URL || 'http://127.0.0.1:5173'
   const flip = page.getByRole('button', {name:'Flip to see build stage'})
   await flip.focus()
   await page.keyboard.press('Enter')
-  await page.getByText('Early · 0→1', {exact:true}).waitFor()
+  await page.getByText('Working V3 prototype', {exact:true}).waitFor()
   await page.waitForFunction(() => new DOMMatrix(getComputedStyle(document.querySelector('.bf-flip')).transform).m11 < -.99)
   await page.getByRole('button', {name:'Flip to logo'}).click()
   await page.evaluate(() => window.scrollTo({top:0, behavior:'instant'}))

@@ -1355,16 +1355,17 @@ footer {
 }
 .jh-slider::-moz-range-track { height: 2px; background: var(--surface-2); }
 
-/* ---------- PROGRESS BAR (Helicyn build stage) ---------- */
-.progress-block { margin: 1.3rem 0; max-width: 320px; }
-.progress-top { display: flex; justify-content: space-between; font-family: var(--font-mono); font-size: 0.72rem; color: var(--ink-muted); margin-bottom: 0.5rem; }
-.progress { height: 3px; background: var(--surface-2); overflow: hidden; }
-.progress-fill {
-  height: 100%; width: 0;
-  background: var(--accent);
-  transition: width 1.3s var(--ease-premium) 0.2s;
-}
-.build-feature.jh-animate .progress-fill { width: var(--val); }
+/* ---------- HELICYN BUILD MILESTONES ---------- */
+.milestone-block { margin: 1.4rem 0 0; }
+.milestone-heading { display: block; font-size: .72rem; text-transform: uppercase; letter-spacing: .1em; color: var(--ink-muted); margin-bottom: .7rem; }
+.milestone-list { display: flex; flex-wrap: wrap; gap: .65rem 1rem; list-style: none; margin: 0; padding: .85rem 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+.milestone { flex: 1 1 120px; min-width: 0; display: flex; align-items: flex-start; gap: .5rem; }
+.milestone-marker { width: 1.2rem; height: 1.2rem; flex: none; display: grid; place-items: center; border-radius: 50%; border: 1px solid var(--border-strong); color: var(--ink-soft); font-size: .72rem; line-height: 1; }
+.milestone-complete .milestone-marker { border-color: var(--accent); color: var(--accent); }
+.milestone-current .milestone-marker { color: var(--accent); font-size: 1.3rem; }
+.milestone-copy { display: grid; gap: .2rem; }
+.milestone-copy strong { color: var(--ink); font-size: .82rem; font-weight: 500; line-height: 1.35; }
+.milestone-copy small { color: var(--ink-muted); font-size: .72rem; line-height: 1.3; }
 
 /* ---------- BADGE VARIANTS ---------- */
 .tag-secondary { background: var(--surface-2); color: var(--ink); border-color: transparent; }

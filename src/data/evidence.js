@@ -1,4 +1,5 @@
 import { PROJECTS } from './projects'
+import { HELICYN_PROGRESS } from './helicyn'
 import { EXPERIENCE } from './experience'
 import { CST_SKILLS } from './constellation'
 
@@ -10,12 +11,12 @@ import { CST_SKILLS } from './constellation'
 const registry = {
   build: {
     title: 'Helicyn',
-    text: 'A machine-learning startup based in San Francisco. Early, technical, and building in the open.',
+    text: HELICYN_PROGRESS.summary,
     route: '/projects', hash: 'build',
   },
   helicyn: {
     title: 'Helicyn',
-    text: 'A machine-learning startup based in San Francisco. Early, technical, and building in the open.',
+    text: HELICYN_PROGRESS.summary,
     route: '/projects', hash: 'build',
   },
   stage: {

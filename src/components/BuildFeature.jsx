@@ -1,38 +1,16 @@
-import { useEffect, useRef, useState } from 'react'
+import { useState } from 'react'
 import { SITE } from '../data/site'
-import { prefersReducedMotion } from '../lib/media'
+import { HELICYN_PROGRESS } from '../data/helicyn'
 import { ArrowUpRight } from './Icons'
 import MagneticButton from './MagneticButton'
 
-/* "Current build: Helicyn" feature panel with the Helicyn logo (teal
-   sweep passing across it every few seconds) and the animated
-   build-stage progress bar (driven by the jh-animate class on scroll
-   into view). `brief` trims it to the short homepage teaser (no
-   bullets/progress bar); the full version with those details lives on
-   the projects page. */
+/* Current venture feature with a flippable logo on the homepage
+   and a more detailed milestone summary on the projects page. */
 export default function BuildFeature({ num = '01', brief = false }) {
-  const sectionRef = useRef(null)
   const [showStage, setShowStage] = useState(false)
 
-  useEffect(() => {
-    if (brief) return
-    const el = sectionRef.current
-    if (!el) return
-    if (prefersReducedMotion()) {
-      el.classList.add('jh-animate')
-      return
-    }
-    const obs = new IntersectionObserver((entries) => {
-      entries.forEach((e) => {
-        if (e.isIntersecting) { e.target.classList.add('jh-animate'); obs.unobserve(e.target) }
-      })
-    }, { threshold: 0.4 })
-    obs.observe(el)
-    return () => obs.disconnect()
-  }, [brief])
-
   return (
-    <section id="build" className="section build-feature" data-screen-label="Current Build" ref={sectionRef}>
+    <section id="build" className="section build-feature" data-screen-label="Current Build">
       <div className={brief ? 'bf-panel bf-brief reveal' : 'bf-panel reveal'}>
         {brief ? (
           <div className="bf-flip-scene">
@@ -42,8 +20,8 @@ export default function BuildFeature({ num = '01', brief = false }) {
               </div>
               <div className="bf-flip-face bf-flip-back" aria-hidden={!showStage}>
                 <span className="bf-flip-label">Build stage</span>
-                <strong>Early · 0→1</strong>
-                <span>Machine-learning infrastructure</span>
+                <strong>{HELICYN_PROGRESS.stage}</strong>
+                <span>{HELICYN_PROGRESS.status}</span>
               </div>
             </div>
             <button type="button" className="bf-flip-button" aria-controls="helicyn-build-stage" aria-expanded={showStage} onClick={() => setShowStage(stage => !stage)}>
@@ -59,26 +37,32 @@ export default function BuildFeature({ num = '01', brief = false }) {
         <div className="bf-content">
           <span className="eyebrow"><span className="sec-num">({num})</span>Current build</span>
           <h2>Helicyn</h2>
-          <p className="bf-lead">A machine-learning startup based in San Francisco. Early, technical, and building in the open.</p>
+          <p className="bf-lead">{HELICYN_PROGRESS.summary}</p>
           {!brief && (
             <ul className="bf-bullets">
-              <li>0→1 machine-learning infrastructure work in the Bay Area.</li>
-              <li>Always looking to meet new people and potential collaborators.</li>
+              <li>Predicts energy use, runtime and peak power to recommend workload placement within operator-defined constraints.</li>
+              <li>Evaluated on 288 held-out synthetic cases, with scheduling replay and a working offline demo.</li>
+              <li>Seeking pilot partners for real-hardware validation.</li>
             </ul>
           )}
           {!brief && (
             <div className="tag-row">
               <span className="tag tag-secondary">Machine Learning</span>
-              <span className="tag tag-outline">0→1</span>
+              <span className="tag tag-outline">AI Infrastructure</span>
               <span className="tag">San Francisco</span>
             </div>
           )}
           {!brief && (
-            <div className="progress-block">
-              <div className="progress-top"><span>Build stage</span><span>Early · 0→1</span></div>
-              <div className="progress" role="progressbar" aria-valuenow="22" aria-valuemin="0" aria-valuemax="100" aria-label="Helicyn build progress">
-                <div className="progress-fill" style={{ '--val': '22%' }}></div>
-              </div>
+            <div className="milestone-block">
+              <span className="milestone-heading">Build milestones</span>
+              <ul className="milestone-list" aria-label="Helicyn build milestones">
+                {HELICYN_PROGRESS.milestones.map(({ label, status, complete }) => (
+                  <li key={label} className={complete ? 'milestone milestone-complete' : 'milestone milestone-current'}>
+                    <span className="milestone-marker" aria-hidden="true">{complete ? '✓' : '·'}</span>
+                    <span className="milestone-copy"><strong>{label}</strong><small>{status}</small></span>
+                  </li>
+                ))}
+              </ul>
             </div>
           )}
           <MagneticButton href={SITE.helicyn} variant="primary">

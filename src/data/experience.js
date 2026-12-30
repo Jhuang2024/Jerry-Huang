@@ -13,9 +13,9 @@ export const EXPERIENCE = [
     org: 'Helicyn',
     meta: '2026–Present · San Francisco Bay Area',
     bullets: [
-      ['Founded Helicyn to build ', { b: 'autonomous optimization for AI data center infrastructure' }, '.'],
-      ['Developing machine-learning models to forecast workloads and inform resource allocation and operational decisions.'],
-      ['Leading technical development, product strategy, and early customer and investor outreach.'],
+      ['Founded Helicyn and built a ', { b: 'working V3 prototype for AI data center workload optimization' }, '.'],
+      ['Trained models to predict energy, runtime and peak power, integrated with constraint-aware workload placement. Evaluated on 288 held-out synthetic cases.'],
+      ['Leading technical development, product strategy, investor outreach and pilot preparation for real-hardware validation.'],
     ],
     tags: [{ label: 'Founder', kind: true }, { label: 'AI Infrastructure' }, { label: 'Machine Learning' }],
     links: [{ label: 'Website', href: 'https://helicyn.com' }],

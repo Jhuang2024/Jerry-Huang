@@ -4,7 +4,7 @@ export const FACETS = [
   {
     id: 'builder',
     label: 'Builder',
-    text: ['Founding ', { b: 'Helicyn' }, ' in San Francisco, shipping 0→1 machine-learning infrastructure, and building CNN and LLM pipelines from AI Fish Identification to AI Social Media Analytics.'],
+    text: ['Building ', { b: 'Helicyn' }, ' in San Francisco, with a trained V3 workload-placement prototype and synthetic validation completed. Previous projects include CNN and LLM pipelines for AI Fish Identification and AI Social Media Analytics.'],
   },
   {
     id: 'speaker',
@@ -78,7 +78,7 @@ export const TRAJECTORY = [
     pos: 100,
     period: '2026 →',
     title: 'Berkeley & Bay Area',
-    text: ['Enrolled at UC Berkeley, Class of 2030. Founding ', { b: 'Helicyn' }, ', a machine-learning startup based in San Francisco. Current build.'],
+    text: ['Enrolled at UC Berkeley, Class of 2030. Founded ', { b: 'Helicyn' }, ' in San Francisco, built a working V3 prototype, and began preparing for real-hardware validation.'],
   },
 ]
 

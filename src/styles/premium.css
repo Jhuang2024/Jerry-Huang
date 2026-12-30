@@ -56,8 +56,6 @@
 .bf-brief .bf-content .btn:hover { color: var(--ink); }
 .bf-brief .bf-content { grid-column: 1; grid-row: 1; }
 .build-feature + #work { padding-top: 0; }
-.progress { height: 4px; }
-.progress-fill { background: var(--accent); }
 .bf-flip-button {
   display: inline-flex;
   align-items: center;

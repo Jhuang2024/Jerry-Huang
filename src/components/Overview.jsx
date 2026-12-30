@@ -62,7 +62,7 @@ export default function Overview() {
           <p className="eyebrow reveal">AI founder · Builder · Researcher · Speaker</p>
           <p className="hero-lead reveal">
             I’m building <a className="lead-link" href={SITE.helicyn} target="_blank" rel="noopener noreferrer">Helicyn</a>,
-            a San Francisco startup developing machine-learning software for AI data center optimization. Previously, I founded EmpowerAIM, led KidsToKids,
+            a San Francisco startup with a working machine-learning prototype for AI data center optimization, now preparing for pilot validation. Previously, I founded EmpowerAIM, led KidsToKids,
             and presented at the United Nations and other global forums.
           </p>
           <Link className="hero-contact reveal" to="/about">More about me <ArrowRight /></Link>
