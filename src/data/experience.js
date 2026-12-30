@@ -54,7 +54,6 @@ export const EXPERIENCE = [
     ],
     tags: [{ label: 'Founder', kind: true }, { label: 'AI/ML' }, { label: 'Public Speaking' }],
     links: [
-      { label: 'Website', href: 'https://empoweraim.wixsite.com/empoweraim' },
       { label: 'UNESCO talk', href: 'https://www.learning-planet.org/event/empoweraim-presents-enabling-an-empowered-and-ethical-ai-evolution/' },
       { label: 'Feature video', href: 'https://www.youtube.com/watch?v=Qa7qLCWqa70' },
     ],

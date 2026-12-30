@@ -8,13 +8,13 @@ export const HERO_STATS = [
 
 export const LOGO_MARQUEE = [
   { src: '/assets/images/helicyn_logo.png', alt: 'Helicyn' },
+  { src: '/assets/images/genisom_ai_logo.webp', alt: 'Genisom AI' },
   { src: '/assets/images/un_logo.png', alt: 'United Nations' },
   { src: '/assets/images/aws_logo.png', alt: 'Amazon Web Services' },
   { src: '/assets/images/upenn_logo.png', alt: 'UPenn' },
   { src: '/assets/images/johns_hopkins_logo.png', alt: 'Johns Hopkins CTY' },
   { src: '/assets/images/shad_logo.png', alt: 'SHAD Canada' },
   { src: '/assets/images/ucc_logo.png', alt: 'Upper Canada College' },
-  { src: '/assets/images/empoweraim_logo.png', alt: 'EmpowerAIM' },
   { src: '/assets/images/kids_to_kids_logo.png', alt: 'KidsToKids' },
   { src: '/assets/images/ib_logo.png', alt: 'IB' },
 ]
@@ -36,7 +36,7 @@ export const EXPLORE_LINKS = [
     to: '/speaking',
     num: '03',
     title: 'Public Stage',
-    text: 'UN forums, UNESCO, and Climate Week NYC: presenting EmpowerAIM as a UN Youth Delegate.',
+    text: 'UN, UNESCO and Climate Week presentations, plus AI infrastructure events with Helicyn.',
   },
   {
     to: '/contact',

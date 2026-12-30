@@ -1,12 +1,13 @@
 import { Link } from 'react-router-dom'
-import { ArrowRight } from '../components/Icons'
+import { ArrowRight, ArrowUpRight } from '../components/Icons'
+import { SITE } from '../data/site'
 import StageWall, { IndustryEvents } from '../components/StageWall'
 import { usePageMeta } from '../hooks/usePageMeta'
 
 export default function Speaking() {
   usePageMeta({
     title: 'Public Stage · Jerry Huang',
-    description: 'UN Science, Technology and Innovation Forum, UNESCO Forum on Education × AI, Climate Week NYC: presenting EmpowerAIM globally as a UN Youth Delegate, plus AI infrastructure industry events.',
+    description: 'Speaking engagements as a UN Youth Delegate, including the UN STI Forum, UNESCO and Climate Week NYC, plus AI infrastructure events with Helicyn.',
     path: '/speaking',
   })
 
@@ -23,12 +24,13 @@ export default function Speaking() {
       <StageWall />
       <IndustryEvents />
       <div className="hero-cta reveal" style={{ justifyContent: 'center', paddingBottom: 'clamp(3rem, 7vw, 5rem)' }}>
-        <Link className="btn btn-primary magnetic" to="/contact">
+        <a className="btn btn-primary magnetic" href={SITE.helicyn} target="_blank" rel="noopener noreferrer">
+          Visit Helicyn
+          <ArrowUpRight />
+        </a>
+        <Link className="btn btn-ghost magnetic" to="/contact">
           Get in touch
           <ArrowRight />
-        </Link>
-        <Link className="btn btn-ghost magnetic" to="/experience#exp-empoweraim">
-          See the EmpowerAIM story
         </Link>
       </div>
     </>

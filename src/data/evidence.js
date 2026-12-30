@@ -20,7 +20,7 @@ const registry = {
   },
   stage: {
     title: 'Presenting the work, globally.',
-    text: "Selected forums where EmpowerAIM's work on AI and digital equity was presented, as a UN Youth Delegate.",
+    text: "Selected presentations on AI and digital equity as a UN Youth Delegate.",
     route: '/speaking', hash: 'stage',
   },
 }

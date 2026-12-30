@@ -25,7 +25,7 @@ export default function StageWall({ num = '01' }) {
       num={num}
       eyebrow="Public stage"
       title="Presenting the work, globally."
-      lead="Selected forums where EmpowerAIM's work on AI and digital equity was presented, as a UN Youth Delegate."
+      lead="Selected presentations on AI and digital equity as a UN Youth Delegate."
       headClassName="blur-in"
     >
       <div className="stage-wall stagger">
