@@ -100,7 +100,6 @@
 .bf-flip-back strong { font: 600 clamp(1.9rem, 4vw, 3.7rem) / 1.1 var(--font-display); letter-spacing: -.055em; }
 .bf-flip-back span:last-child { color: var(--ink-soft); font-size: .84rem; }
 .bf-flip-button svg { width: 15px; height: 15px; }
-[data-motion="paused"] .bf-flip { transition: none; }
 .work-grid { gap: clamp(1.5rem, 3vw, 3rem); }
 .work-card { border-radius: var(--r-card); background: var(--surface); }
 .wc-body { padding: clamp(1.25rem, 2.4vw, 2rem); }
@@ -153,8 +152,6 @@
   from { clip-path: var(--photo-clip); }
   to { clip-path: inset(0); }
 }
-[data-motion="paused"] .photo-lightbox.show,
-[data-motion="paused"] .photo-lightbox img[data-loaded][data-photo-entry] { animation: none; }
 .cmdk { border-radius: 20px; }.drawer-close { border-radius: 50%; }.drawer h2 { font-size: clamp(2.4rem, 4vw, 3.3rem); }
 .contact-card { padding: clamp(1.2rem, 4vw, 3rem); }.contact input, .contact textarea { border-radius: 10px; }.callout { border-radius: 16px; }.accordion-trigger { letter-spacing: -.025em; }
 .accordion-panel { display: grid; grid-template-rows: 0fr; max-height: none; transition: grid-template-rows .35s; }.accordion-item.open .accordion-panel { grid-template-rows: 1fr; max-height: none; }.accordion-panel-inner { min-height: 0; overflow: hidden; padding-bottom: 0; }.accordion-item.open .accordion-panel-inner { padding-bottom: 1.2rem; }
@@ -180,9 +177,6 @@ footer { background: var(--bg-2); }
 @media (pointer: coarse) { .photo-expand img { filter: none; } }
 
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
-[data-motion="paused"] *, [data-motion="paused"] *::before, [data-motion="paused"] *::after { animation-play-state: paused !important; }
-[data-motion="paused"] .page-transition, [data-motion="paused"] .page-head h1, [data-motion="paused"] .hero h1 > span, [data-motion="paused"] .hero-meta, [data-motion="paused"] .hero-baseline, [data-motion="paused"] .mobile-menu-nav a, [data-motion="paused"] .traj-card { animation: none !important; opacity: 1; transform: none; }
-@media (prefers-reduced-motion: reduce) { .motion-toggle { display: none; } }
 .mini > div:not(.mini-logo) { min-width: 0; flex: 1; }
 .mini .badge { flex-shrink: 0; }
 @media (max-width: 680px) {

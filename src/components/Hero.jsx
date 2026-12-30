@@ -21,7 +21,7 @@ export default function Hero() {
       delete photo.dataset.tracking
     }
     const moveReveal = (event) => {
-      if (!motion.matches || event.pointerType === 'touch' || document.documentElement.dataset.motion === 'paused') return
+      if (!motion.matches || event.pointerType === 'touch') return
       cancelAnimationFrame(frame)
       frame = requestAnimationFrame(() => {
         const rect = photo.getBoundingClientRect()

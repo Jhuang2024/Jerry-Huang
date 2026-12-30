@@ -201,7 +201,6 @@ header.scrolled { border-color: var(--border); }
 .icon-btn svg { width: 17px; height: 17px; }
 header .icon-btn { border: 0; }
 header .icon-btn:hover { background: var(--surface-2); }
-.motion-toggle svg { width: 15px; }
 .theme-toggle { position: relative; }
 .theme-toggle svg {
   position: absolute; top: 50%; left: 50%;
@@ -486,10 +485,9 @@ body.menu-open .mobile-menu-nav a:nth-child(7) { animation-delay: 0.29s; }
   transition: --hero-reveal-size .22s ease-out, opacity .32s ease;
 }
 @media (any-hover: hover) and (any-pointer: fine) and (prefers-reduced-motion: no-preference) {
-  :root:not([data-motion="paused"]) .hero-media[data-tracking] { --hero-reveal-size: 155px; }
+  .hero-media[data-tracking] { --hero-reveal-size: 155px; }
 }
 .hero[data-campus-open] .hero-media { opacity: 1; }
-[data-motion="paused"] .hero-media { transition: none; }
 .hero-photo figcaption {
   padding-top: .9rem;
   display: flex;
