@@ -49,7 +49,6 @@ export default function BuildFeature({ num = '01', brief = false }) {
             <div className="tag-row">
               <span className="tag tag-secondary">Machine Learning</span>
               <span className="tag tag-outline">AI Infrastructure</span>
-              <span className="tag">San Francisco</span>
             </div>
           )}
           {!brief && (
