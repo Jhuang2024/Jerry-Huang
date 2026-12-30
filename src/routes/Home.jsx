@@ -25,7 +25,7 @@ export default function Home() {
         num="02"
         eyebrow="Featured work"
         title="Things I've built."
-        lead="Two selected case studies. The projects page includes the full collection, my current work and a graph connecting projects to skills."
+        lead="Two selected case studies. The projects page includes the full collection and my current work."
       >
         <SectionCta to="/projects">View all projects</SectionCta>
       </WorkSection>

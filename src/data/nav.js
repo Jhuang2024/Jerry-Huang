@@ -29,7 +29,7 @@ export const LEGACY_HASH_ROUTES = {
   '#education': '/about#education',
   '#build': '/projects#build',
   '#work': '/projects#work',
-  '#constellation': '/projects#constellation',
+  '#constellation': '/experience#skills',
   '#timeline': '/experience#timeline',
   '#proof': '/experience#proof',
   '#skills': '/experience#skills',

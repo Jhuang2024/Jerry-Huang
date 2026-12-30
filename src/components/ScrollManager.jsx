@@ -13,6 +13,10 @@ export default function ScrollManager() {
   const navigate = useNavigate()
 
   useEffect(() => {
+    if (pathname === '/projects' && hash === '#constellation') {
+      navigate('/experience#skills', { replace: true })
+      return
+    }
     if (pathname === '/' && hash && LEGACY_HASH_ROUTES[hash]) {
       const target = LEGACY_HASH_ROUTES[hash]
       if (target !== '/' + hash && target !== '/') {

@@ -26,7 +26,6 @@ export default function CommandMenu({ open, onClose }) {
     { group: 'Navigate', label: 'Trajectory', action: () => navigate('/about#trajectory') },
     { group: 'Navigate', label: 'Current build · Helicyn', action: () => navigate('/projects#build') },
     { group: 'Navigate', label: 'Selected work', action: () => navigate('/projects#work') },
-    { group: 'Navigate', label: 'Build graph', action: () => navigate('/projects#constellation') },
     { group: 'Navigate', label: 'Experience timeline', action: () => navigate('/experience#timeline') },
     { group: 'Navigate', label: 'Public stage', action: () => navigate('/speaking') },
     { group: 'Navigate', label: 'Photography', action: () => navigate('/photography') },
