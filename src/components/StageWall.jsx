@@ -1,8 +1,22 @@
-import { STAGE } from '../data/stage'
+import { STAGE, INDUSTRY_EVENTS } from '../data/stage'
 import CardLinks from './CardLinks'
 import Section from './Section'
 
-/* Public stage wall: forum cards with the dramatic 3D hover tilt. */
+function EventCard({ event, delay }) {
+  return (
+    <article className="stage-card reveal" data-delay={delay}>
+      <div className="sc-top">
+        <span className="sc-org">{event.org}</span>
+        <span className="sc-date">{event.date}</span>
+      </div>
+      <h3>{event.title}</h3>
+      <p>{event.text}</p>
+      <CardLinks links={event.links} />
+    </article>
+  )
+}
+
+/* Public stage wall: speaking and presentation credits. */
 export default function StageWall({ num = '01' }) {
   return (
     <Section
@@ -15,14 +29,24 @@ export default function StageWall({ num = '01' }) {
       headClassName="blur-in"
     >
       <div className="stage-wall stagger">
-        {STAGE.map((s, i) => (
-          <article key={s.title} className="stage-card reveal" data-delay={i > 0 ? Math.min(i, 4) : undefined}>
-            <div className="sc-top"><span className="sc-org">{s.org}</span><span className="sc-date">{s.date}</span></div>
-            <h3>{s.title}</h3>
-            <p>{s.text}</p>
-            <CardLinks links={s.links} />
-          </article>
+        {STAGE.map((event, i) => (
+          <EventCard key={event.title} event={event} delay={i > 0 ? Math.min(i, 4) : undefined} />
         ))}
+      </div>
+    </Section>
+  )
+}
+
+export function IndustryEvents() {
+  return (
+    <Section
+      id="industry-events"
+      className="industry-events"
+      screenLabel="Industry Events"
+      title="Industry events."
+    >
+      <div className="stage-wall stagger">
+        {INDUSTRY_EVENTS.map(event => <EventCard key={event.title} event={event} />)}
       </div>
     </Section>
   )

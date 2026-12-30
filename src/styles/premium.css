@@ -130,6 +130,12 @@
 }
 
 .photo-expand { border-radius: var(--r-card); overflow: hidden; }.photo-expand img { transition: filter .6s, transform .8s var(--ease-premium); }.photo-expand:hover img { transform: scale(1.05); }.photo-wall { gap: 22px; }
+.industry-events { padding-top: 0; }
+.industry-events .stage-wall { grid-template-columns: 1fr; }
+.industry-events .stage-card { padding: clamp(1.3rem, 4vw, 2rem); }
+.industry-events .stage-card h3 { font-size: clamp(1.05rem, 2.1vw, 1.4rem); text-transform: none; }
+.industry-events .stage-card p { max-width: 80ch; font-size: .98rem; line-height: 1.7; }
+.industry-events .sc-date { flex-shrink: 0; }
 .stage-card { border-radius: var(--r-card); overflow: hidden; }.stage-card img { transition: transform .8s; }.stage-card:hover img { transform: scale(1.04); }
 .drawer { background: var(--bg); border-left: 1px solid var(--border-strong); }.drawer.show { animation: drawer-arrive .4s var(--ease-premium); }@keyframes drawer-arrive { from { transform: translateX(100%); } to { transform: none; } }
 .cmdk.show, .photo-lightbox.show { animation: dialog-arrive .25s var(--ease-premium); }@keyframes dialog-arrive { from { opacity: 0; } to { opacity: 1; } }

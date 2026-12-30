@@ -42,3 +42,16 @@ export const STAGE = [
     ],
   },
 ]
+
+/* Industry events attended, distinct from speaking and presentation credits. */
+export const INDUSTRY_EVENTS = [
+  {
+    org: 'Attendee · Palo Alto, CA',
+    date: 'Nov 17, 2026',
+    title: '2nd Annual AI Infra Innovation Night – Inference Optimization',
+    text: 'Attended alongside Helicyn co-founder Guannan Du. Key topics included inference efficiency, model serving, scheduling, and agent runtimes. Discussed AI infrastructure with founders, engineers, researchers, and investors.',
+    links: [
+      { label: 'Event details', href: 'https://sf-based.com/events/2nd-annual-ai-infra-innovation-night-inference-optimization-2026-11-18' },
+    ],
+  },
+]
